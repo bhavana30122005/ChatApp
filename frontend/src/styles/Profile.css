@@ -1,0 +1,258 @@
+/* Profile Page – full-height background, content at top */
+.profile-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px;
+}
+
+/* Heading "My Profile" – styled inside the page (not inside the card) */
+.profile-page > h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #1e293b;
+}
+
+/* Main card – replaces .profile-card, now .profile-container */
+.profile-container {
+  background: white;
+  border-radius: 32px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  padding: 28px 32px;
+  width: 400px;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ✅ Hover effect – gentle lift and stronger shadow */
+.profile-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Profile picture section – centered */
+.profile-pic-section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.profile-pic-wrapper {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 12px;
+}
+
+.profile-pic-large {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4f46e5;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.profile-pic-large:hover {
+  transform: scale(1.02);
+}
+
+.profile-pic-initials-large {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667781, #4a5b66);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 500;
+  color: #fff;
+  text-transform: uppercase;
+  border: 3px solid #4f46e5;
+  cursor: pointer;
+}
+
+.change-pic-btn {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 24px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.change-pic-btn:hover {
+  background: #4338ca;
+  transform: scale(1.02);
+}
+
+/* Form area – full width (like login/signup forms) */
+.profile-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: #334155;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  font-size: 15px;
+  background: #fefefe;
+  transition: all 0.2s;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.disabled-input {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.field-note {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Buttons row – full width, side by side */
+.profile-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.save-btn, .cancel-btn {
+  flex: 1;
+  min-width: 100px;
+  padding: 10px;
+  border-radius: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.save-btn {
+  background: #4f46e5;
+  color: white;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: #4338ca;
+  transform: scale(1.02);
+}
+
+.save-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.cancel-btn:hover {
+  background: #e2e8f0;
+}
+
+/* Loading state */
+.loading-profile {
+  text-align: center;
+  padding: 50px;
+  color: #64748b;
+  font-size: 16px;
+}
+
+/* Responsive – adjust for smaller screens */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 24px 24px;
+    max-width: 95%;
+  }
+  .profile-pic-wrapper {
+    width: 70px;
+    height: 70px;
+  }
+  .profile-pic-initials-large {
+    font-size: 28px;
+  }
+  .save-btn, .cancel-btn {
+    min-width: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-container {
+    padding: 20px 16px;
+  }
+  .profile-page > h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .profile-pic-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+  .profile-pic-initials-large {
+    font-size: 24px;
+  }
+  .change-pic-btn {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+  .save-btn, .cancel-btn {
+    min-width: 70px;
+    font-size: 14px;
+    padding: 8px;
+  }
+}
